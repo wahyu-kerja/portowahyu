@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Wahyu</title>
+    <style>
+        :root {
+            --primary-color: #e24aaf;
+            --secondary-color: #3da145;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .header-inner {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu {
+    display: flex;
+    gap: 10px;           /* Celah lebih rapat agar muat di tablet */
+    flex-wrap: wrap;     /* Agar menu turun ke bawah jika layar sempit */
+    justify-content: center; /* Menu tetap di tengah */
+}
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .menu a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 4px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url('duduk2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+        }
+
+        .hero-tags span {
+            margin: 0 5px;
+            font-weight: 300;
+        }
+
+        .hero-subtext {
+            margin-top: 15px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        /* ===== EDUCATION ===== */
+        .education-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .education-box {
+            flex: 1;
+            min-width: 320px;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .education-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .education-year {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+       
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Ini yang bikin 2 kolom */
+    gap: 25px;
+    margin-top: 30px;
+}
+
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    align-items: start;
+}
+
+
+.education-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: start; 
+}
+
+
+
+@media (max-width: 768px) {
+    /* --- TAMBAHKAN KODE INI --- */
+    .hero {
+        background-attachment: scroll !important; /* Agar HP tidak berat saat scroll */
+        background-position: center center;
+    }
+    /* -------------------------- */
+
+    .hamburger { display: flex; }
+    .menu {
+        display: none;
+        position: absolute;
+        /* ... sisa kode menu kamu ... */
+    }
+}
+
+        .skill-card,
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .project-card img {
+    width: 100%;         
+    height: auto;        
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-stack span {
+            background: #eef2f1;
+            color: var(--secondary-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-contact {
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp { background: #25D366; }
+        .btn-email { background: #0078d4; }
+        .btn-linkedin { background: #0077b5; }
+
+        footer {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 80px; 
+}
+
+.footer-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary-color);
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem 0;
+            }
+            .menu.active { display: flex; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div><div></div><div></div>
+            </div>
+            <nav class="menu" id="navMenu">
+                <a href="#about">Tentang</a>
+                <a href="#riwayat">Pendidikan</a>
+                <a href="#keahlian">Keahlian</a>
+                <a href="#pemetaan">GIS</a>
+                <a href="#administrasi">admin & finance</a>
+                <a href="#it-support">Web Dev & Data Analysis</a>
+                <a href="#rope-access">Rope Access</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>WAHYU</h1>
+            <div class="hero-tags">
+                <span>GIS | Admin & finance| Web Dev & Data Analysis | Rope Access</span>
+            </div>
+            <p class="hero-subtext">Fresh Graduate Fisika | Universitas Mulawarman</p>
+        </div>
+    </section>
+
+    <div class="container" id="about">
+        <h2>Tentang Saya</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p>Lulusan Fisika dari Universitas Mulawarman dengan spesialisasi pada <strong>Sistem Informasi Geografis (GIS)</strong>. Berpengalaman dalam mentransformasi data spasial dan GPS menjadi peta teknis yang akurat.</p>
+            <br>
+            <p>Memiliki keahlian teknis mencakup pengolahan data Python, pegembangan Website, serta <strong>Rope Access (SRT)</strong> untuk pekerjaan pada bidang vertikal dan ketinggian.</p>
+        </div>
+    </div>
+
+    <div class="container" id="riwayat">
+        <h2>Pendidikan</h2>
+        <div class="education-container">
+            <div class="education-box">
+                <img src="unmul.png" alt="Unmul" class="education-logo" loading="lazy">
+                <div class="education-content">
+                    <h3>Universitas Mulawarman</h3>
+                    <span class="education-year">Lulusan 2025</span>
+                    <p><strong>Sarjana Sains (Fisika)</strong></p>
+                    <p>IPK: 3.02 / 4.00</p>
+                    <ul>
+                        <li>Fokus pada GIS dan analisis data</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="education-box">
+                <img src="sma12rbg.png" alt="SMA 12" class="education-logo" loading="lazy">
+                <div class="education-content">
+                    <h3>SMA Negeri 12 Samarinda</h3>
+                    <span class="education-year">2017 – 2020</span>
+                    <p><strong>Jurusan IPA</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="keahlian">
+        <h2>Bidang Keahlian</h2>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>📍 GIS</h3><p>Mengolah data spasial dan GPS untuk peta presisi.</p></div>
+            <div class="skill-card"><h3>📊 Administrasi</h3><p>Pembukuan, laporan keuangan, dan arsip digital.</p></div>
+            <div class="skill-card"><h3>💻 IT & Data</h3><p>Troubleshooting sistem dan otomasi Python.</p></div>
+            <div class="skill-card"><h3>🧗 Rope Access</h3><p>Pekerjaan ketinggian standar SRT.</p></div>
+        </div>
+    </div>
+
+    <div class="container" id="pemetaan">
+        <h2 style="margin-bottom:10px;">Hasil Kerja Pemetaan</h2>
+        <p style="text-align:center; margin-bottom:40px;">Software: ArcGIS & Global Mapper</p>
+        <div class="project-grid">
+            <div class="project-card">
+    <img src="kebisinganidw.jpg" alt="Peta Kebisingan" loading="lazy">
+    <h3>Peta Kebisingan Samarinda</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Menggunakan data sampling lapangan yang diolah dengan metode IDW untuk akurasi sebaran desibel.</p>
+    <div class="tech-stack"><span>#GIS</span><span>#IDW</span></div>
+</div>
+           <div class="project-card">
+    <img src="pendakian.jpg" alt="Peta Jalur" loading="lazy">
+    <h3>Jalur Pendakian Gn. Malihat</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Visualisasi jalur pendakian berbasis data koordinat GPS lapangan untuk pemetaan topografi dan elevasi yang presisi.</p>
+    <div class="tech-stack"><span>#Topografi</span><span>#Survey</span></div>
+</div>
+           <div class="project-card">
+    <img src="administrasi.jpg" alt="Peta Admin" loading="lazy">
+    <h3>Batas Administrasi Samarinda</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Pengolahan data spasial untuk verifikasi batas wilayah administrasi guna mendukung pemutakhiran data informasi geografis daerah.</p>
+    <div class="tech-stack"><span>#Spasial</span><span>#Administrasi</span></div>
+</div>
+        </div>
+    </div>
+
+    <div class="container" id="administrasi">
+        <h2>Administrasi & Akuntansi</h2>
+        <div class="project-grid">
+            <div class="project-card">
+    <img src="surat.png" alt="Arsip Surat" loading="lazy">
+    <h3>Sistem Pengarsipan & Tata Kelola Dokumen</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Menata lebih dari 300+ dokumen resmi dan surat kedinasan dengan sistem penomoran yang terorganisir, memudahkan pencarian data dan mempercepat proses administrasi organisasi.</p>
+    <div class="tech-stack"><span>#DocumentControl</span><span>#FileManagement</span></div>
+</div>
+            <div class="project-card">
+    <img src="bendahara.png" alt="Laporan Keuangan Excel" loading="lazy">
+    <h3>Manajemen Keuangan & Kas Harian</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Pengelolaan buku kas harian, rekonsiliasi debet-kredit, dan penyusunan laporan bendahara organisasi secara sistematis menggunakan Microsoft Excel.</p>
+    <div class="tech-stack"><span>#Excel</span><span>#Accounting</span></div>
+</div>
+        </div>
+    </div>
+
+    <div class="container" id="it-support">
+        <h2>Web Dev & Data Analysis</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="web.png" alt="Web" loading="lazy">
+                <h3>Personal Portfolio Website</h3>
+                <div class="tech-stack"><span>#HTML</span><span>#CSS</span><span>#JS</span></div>
+            </div>
+            <div class="project-card">
+    <img src="python.png" alt="Python Science Analysis" loading="lazy">
+    <h3>Computational Science & Data Analysis</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Mengembangkan simulasi numerik untuk analisis distribusi suhu menggunakan metode iterasi Jacobi, lengkap dengan visualisasi data heatmap dan kontur untuk pemodelan parameter fisika yang presisi.</p>
+    <div class="tech-stack"><span>#Python</span><span>#NumericalMethods</span><span>#Matplotlib</span><span>#ScientificComputing</span></div>
+</div>
+        </div>
+    </div>
+
+    <div class="container" id="rope-access">
+        <h2>Hasil Kerja Rope Access (SRT)</h2>
+        <div class="project-grid">
+            <div class="project-card">
+    <img src="gedung.jpg" alt="Gedung" loading="lazy">
+    <h3>Maintenance Gedung</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Pekerjaan struktural pada elevasi tinggi dengan implementasi sistem Single Rope Technique (SRT) dan pemenuhan standar K3 pengerjaan di ketinggian.</p>
+</div>
+            <div class="project-card">
+                <img src="tower.jpg" alt="Tower" loading="lazy">
+                <h3>Instalasi Jaringan</h3>
+                <p>Pemasangan dan instalasi perangkat jaringan provider telekomunikasi di tower provider</p>
+            </div>
+            <div class="project-card">
+                <img src="cny.JPG" alt="Canyoning" loading="lazy">
+                <h3>Safety Crew Canyoning</h3>
+                <p>Prosedur rigging dan keselamatan air terjun.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <h2>Hubungi Saya</h2>
+        <div class="contact-buttons">
+            <a href="https://wa.me/6283140590880" target="_blank" class="btn-contact btn-whatsapp">WhatsApp</a>
+            <a href="mailto:wwahyukerja@gmail.com" target="_blank" class="btn-contact btn-email">Email</a>
+            <a href="https://www.linkedin.com/in/wahyu-b29481282" target="_blank" class="btn-contact btn-linkedin">LinkedIn</a>
+        </div>
+    </div>
+
+    <footer>
+    <div class="footer-content">
+        <p class="footer-name">Wahyu, S.Si.</p>
+        <p>© 2025 Portofolio Pribadi – All Rights Reserved</p>
+        <div style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+            📍 Samarinda, Kalimantan Timur, Indonesia
+        </div>
+    </div>
+</footer>
+
+    <script>
+    function toggleMenu() {
+        // Mencari menu berdasarkan ID
+        const menu = document.getElementById('navMenu');
+        menu.classList.toggle('active');
+    }
+
+    // 1. Tutup menu kalau salah satu link (misal: GIS) diklik
+    document.querySelectorAll('.menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('active');
+        });
+    });
+
+    // 2. Tutup menu OTOMATIS kalau layar di-scroll ke bawah
+    window.onscroll = () => {
+        const menu = document.getElementById('navMenu');
+        if (menu.classList.contains('active')) {
+            menu.classList.remove('active');
+        }
+    };
+
+    // 3. Tutup menu kalau kamu klik di area kosong (bukan di menu)
+    document.addEventListener('click', (event) => {
+        const menu = document.getElementById('navMenu');
+        const hamburger = document.querySelector('.hamburger');
+        
+        // Jika yang diklik bukan menu dan bukan tombol hamburger, maka tutup menu
+        if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
+            menu.classList.remove('active');
+        }
+    });
+</script>
+</body>
+
+</html>
